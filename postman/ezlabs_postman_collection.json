@@ -1,0 +1,48 @@
+{
+  "info": {
+    "name": "EZ Labs — Contact API",
+    "_postman_id": "c26a8e61-07e7-4a0e-9a22-5e8f7a1d7b55",
+    "description": "Postman collection for submitting the Contact Us form to the EZ Labs backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Contact",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Amit\",\n  \"email\": \"amit@example.com\",\n  \"phone\": \"908765498\",\n  \"message\": \"Hello from Postman\"\n}"
+        },
+        "url": {
+          "raw": "https://vernanbackend.ezlab.in/api/contact-us/",
+          "protocol": "https",
+          "host": ["vernanbackend", "ezlab", "in"],
+          "path": ["api", "contact-us", ""]
+        },
+        "description": "Sends a new contact message. On success, server should respond with 200 and a JSON body including an id."
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "",
+              "let json = {};",
+              "try { json = pm.response.json(); } catch(e) {}",
+              "pm.test('Response has id', function () {",
+              "  pm.expect(json).to.have.property('id');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
